@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <remote name="hwkim" fetch="https://github.com/7829hw" revision="refs/heads/lineage-24.0" />
+  <remote name="x7x"
+          fetch="https://github.com/Xiaomi-MSM8953-Linux-7-x"
+          revision="refs/heads/lineage-24.0-mainline" />
 
-  <project path="device/xiaomi/tissot" name="android_device_xiaomi_tissot" remote="hwkim" />
-  <project path="device/xiaomi/msm8953-common" name="android_device_xiaomi_msm8953-common" remote="hwkim" />
-  <project path="kernel/xiaomi/msm8953" name="android_kernel_xiaomi_tissot" remote="hwkim" />
-  <project path="vendor/xiaomi/tissot" name="vendor_xiaomi_tissot" remote="hwkim" />
-  <project path="vendor/xiaomi/msm8953-common" name="vendor_xiaomi_msm8953-common" remote="hwkim" />
+  <!-- Device -->
+  <project path="device/xiaomi/tissot" name="android_device_xiaomi_tissot" remote="x7x" />
+  <project path="device/xiaomi/msm8953-common" name="android_device_xiaomi_msm8953-common" remote="x7x" />
+  <project path="kernel/xiaomi/msm8953" name="android_kernel_xiaomi_msm8953" remote="x7x" revision="refs/heads/android18-7.3-tissot" />
+  <project path="vendor/xiaomi/tissot" name="vendor_xiaomi_tissot" remote="x7x" />
+  <project path="vendor/xiaomi/msm8953-common" name="vendor_xiaomi_msm8953-common" remote="x7x" />
 
   <!-- Dependencies not part of the default LineageOS manifest.
        remove-project is optional so that other device manifests defining the same projects can coexist. -->
@@ -14,4 +17,51 @@
   <remove-project name="LineageOS/android_hardware_sony_timekeep" optional="true" />
   <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="github" />
   <project path="hardware/sony/timekeep" name="LineageOS/android_hardware_sony_timekeep" remote="github" />
+
+  <!-- Build -->
+  <remove-project name="LineageOS/android_build_soong" />
+  <project path="build/soong" name="android_build_soong" remote="x7x" groups="pdk,tradefed,sysui-studio" />
+
+  <!-- Graphics -->
+  <remove-project name="platform/external/drm_hwcomposer" />
+  <project path="external/drm_hwcomposer" name="android_external_drm_hwcomposer" remote="x7x" groups="drm_hwcomposer,pdk-fs" />
+  <project path="external/mesa" name="android_external_mesa" remote="x7x" />
+
+  <!-- Audio, media, memory -->
+  <remove-project name="LineageOS/android_external_v4l2_codec2" />
+  <remove-project name="platform/system/memory/lmkd" />
+  <project path="external/tinyhal" name="android_external_tinyhal" remote="x7x" />
+  <project path="external/v4l2_codec2" name="android_external_v4l2_codec2" remote="x7x" groups="pdk" />
+  <project path="system/memory/lmkd" name="android_system_memory_lmkd" remote="x7x" groups="pdk" />
+
+  <!-- Qualcomm -->
+  <remove-project name="LineageOS/android_hardware_qcom-caf_common" />
+  <remove-project name="LineageOS/android_vendor_qcom_opensource_dataservices" />
+  <remove-project name="LineageOS/android_vendor_qcom_opensource_vibrator" />
+  <remove-project name="LineageOS/android_device_qcom_sepolicy" path="device/qcom/sepolicy-legacy-um" />
+  <project path="device/qcom/sepolicy-legacy-um" name="android_device_qcom_sepolicy-legacy-um" remote="x7x" groups="qcom,sdm660" />
+  <project path="hardware/mainline/qcom" name="android_hardware_mainline_qcom" remote="x7x" />
+  <project path="hardware/qcom-caf/common" name="android_hardware_qcom-caf_common" remote="x7x" groups="qcom" >
+    <!-- add guard for AOSP hardware/qcom dir -->
+    <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+    <!-- add guards for CAF repositories -->
+    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/msm8953/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450-6.6/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8850/Android.bp" />
+  </project>
+  <project path="vendor/qcom/opensource/dataservices" name="android_vendor_qcom_opensource_dataservices" remote="x7x" groups="qcom" />
+  <project path="vendor/qcom/opensource/vibrator" name="android_vendor_qcom_opensource_vibrator" remote="x7x" groups="qcom" />
+
+  <!-- Lineage -->
+  <remove-project name="LineageOS/android_vendor_lineage" />
+  <project path="vendor/lineage" name="android_vendor_lineage" remote="x7x" />
 </manifest>
